@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>BirthNet'i indir</title>
+  <meta name="description" content="BirthNet uygulamasını indir. Download the BirthNet app." />
+  <link rel="icon" type="image/png" href="/images/icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://birthnetapp.com/indir/" />
+  <meta property="og:title" content="BirthNet – Doğum günlerini kaçırma" />
+  <meta property="og:description" content="Sevdiklerinin doğum günlerini takip et ve birlikte kutla." />
+  <meta property="og:image" content="https://birthnetapp.com/images/icon.png" />
+  <script>
+    // Invite link target. Sends each device to the right store.
+    // When the iOS app is live, put its App Store URL here and iPhones
+    // will be redirected automatically too.
+    var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.birthnet.app';
+    var APP_STORE_URL = '';
+
+    var ua = navigator.userAgent || '';
+    var isAndroid = /android/i.test(ua);
+    // iPadOS 13+ reports itself as Mac; touch points tell them apart.
+    var isIOS = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+
+    if (isAndroid) {
+      location.replace(PLAY_URL);
+    } else if (isIOS && APP_STORE_URL) {
+      location.replace(APP_STORE_URL);
+    }
+  </script>
+  <style>
+    :root { --primary: #6366f1; --primary-dark: #4f46e5; --text: #0f172a; --muted: #64748b; --bg: #f8fafc; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg); color: var(--text);
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+    }
+    .card {
+      background: #fff; border-radius: 24px; padding: 40px 28px; max-width: 420px; width: 100%;
+      text-align: center; box-shadow: 0 10px 40px rgba(15, 23, 42, 0.08);
+    }
+    .icon { width: 88px; height: 88px; border-radius: 22px; margin-bottom: 20px; }
+    h1 { font-size: 24px; font-weight: 800; margin-bottom: 10px; }
+    p { color: var(--muted); font-size: 16px; line-height: 1.5; margin-bottom: 24px; }
+    .btn {
+      display: block; background: var(--primary); color: #fff; text-decoration: none;
+      font-weight: 700; font-size: 16px; padding: 14px 20px; border-radius: 14px; margin-bottom: 12px;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn.secondary { background: #eef2ff; color: var(--primary); }
+    .panel { display: none; }
+    .panel.show { display: block; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="icon" src="/images/icon.png" alt="BirthNet" />
+
+    <!-- Android: shown only for a moment before the redirect (or if it is blocked). -->
+    <section class="panel" id="android">
+      <h1 data-tr="Play Store açılıyor…" data-en="Opening Google Play…"></h1>
+      <p data-tr="Açılmazsa aşağıdaki düğmeye dokun." data-en="If it doesn't open, tap the button below."></p>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.birthnet.app" data-tr="Google Play'den indir" data-en="Get it on Google Play"></a>
+    </section>
+
+    <!-- iPhone / iPad: no App Store version yet. -->
+    <section class="panel" id="ios">
+      <h1 data-tr="iPhone sürümü çok yakında" data-en="iPhone version coming soon"></h1>
+      <p data-tr="BirthNet şu an yalnızca Android'de. iPhone sürümü hazır olduğunda bu bağlantı seni doğrudan App Store'a götürecek." data-en="BirthNet is currently available on Android only. When the iPhone version is ready, this link will take you straight to the App Store."></p>
+      <a class="btn secondary" href="/" data-tr="BirthNet hakkında" data-en="About BirthNet"></a>
+    </section>
+
+    <!-- Computer / other devices. -->
+    <section class="panel" id="other">
+      <h1 data-tr="BirthNet'i telefonuna indir" data-en="Get BirthNet on your phone"></h1>
+      <p data-tr="Bu bağlantıyı telefonundan aç ya da Google Play'den indir. iPhone sürümü çok yakında." data-en="Open this link on your phone, or get it from Google Play. iPhone version coming soon."></p>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.birthnet.app" data-tr="Google Play'den indir" data-en="Get it on Google Play"></a>
+      <a class="btn secondary" href="/" data-tr="BirthNet hakkında" data-en="About BirthNet"></a>
+    </section>
+  </main>
+
+  <script>
+    var lang = /^tr/i.test(navigator.language || '') ? 'tr' : 'en';
+    document.documentElement.lang = lang;
+    var nodes = document.querySelectorAll('[data-tr]');
+    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = nodes[i].getAttribute('data-' + lang);
+    document.title = lang === 'tr' ? "BirthNet'i indir" : 'Download BirthNet';
+    var panel = isAndroid ? 'android' : isIOS ? 'ios' : 'other';
+    document.getElementById(panel).className += ' show';
+  </script>
+</body>
+</html>
